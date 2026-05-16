@@ -1,4 +1,11 @@
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "http://localhost:8000/api";
+function getApiBase() {
+  const envBase = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+  if (envBase) return envBase;
+  if (import.meta.env.DEV) return "http://localhost:8000/api";
+  throw new Error("Missing VITE_API_BASE_URL for deployed frontend.");
+}
+
+const API_BASE = getApiBase();
 
 export async function createCampaignRun(payload: Record<string, unknown>) {
   const response = await fetch(`${API_BASE}/campaign-runs`, {

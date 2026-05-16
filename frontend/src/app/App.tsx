@@ -86,7 +86,9 @@ export function App() {
       void pollRun(run.id, requestVersionRef.current);
     } catch {
       setStatus("failed");
-      setSubmitError("The frontend could not reach the API. Confirm the backend is running on localhost:8000.");
+      setSubmitError(
+        "The frontend could not reach the API. In local dev, confirm the backend is running on localhost:8000. In production, set VITE_API_BASE_URL to the public backend /api URL."
+      );
     }
   };
 
