@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+.env
+backend/.coverage
+backend/shoplinky.db
+image.png
+image copy.png
+image copy 2.png

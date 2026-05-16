@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shoplinky-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install .
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-haiku-4-5-20251001
+      - key: DATABASE_URL
+        value: sqlite:///./shoplinky.db
+      - key: CORS_ORIGINS
+        value: https://shoplinky-web.onrender.com,http://localhost:5173,http://127.0.0.1:5173
+  - type: web
+    name: shoplinky-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://shoplinky-api.onrender.com/api

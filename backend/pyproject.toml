@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shoplinky-backend"
+version = "0.1.0"
+description = "Shoplinky campaign generator backend"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=0.51.0",
+  "fastapi>=0.115.0",
+  "langgraph>=0.2.56",
+  "pydantic>=2.8.2",
+  "pydantic-settings>=2.4.0",
+  "sqlmodel>=0.0.22",
+  "uvicorn>=0.30.6",
+  "python-dotenv>=1.0.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27.2",
+  "pytest>=8.3.2",
+  "pytest-asyncio>=0.24.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
